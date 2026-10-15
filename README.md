@@ -18,6 +18,8 @@ Single sources of truth:
 
 ## Setup
 
+`home/` contains the author's personal preferences (communication style, Windows/PowerShell environment, git signing and attribution rules, Beads workflow). Edit `home/codex/AGENTS.md`, `home/claude/CLAUDE.md`, and the agent models in `home/*/agents/` before running `Install-AgentHome.ps1`; they become your global instructions.
+
 ```powershell
 # Once per machine; idempotent, safe to re-run
 ./scripts/Install-AgentHome.ps1
@@ -64,3 +66,7 @@ Do not vendor into company repositories. Cloud sessions run without Beads; the t
 - Claude Code: `autoMemoryEnabled: false` (Beads `bd remember` replaces it), `autoCompactWindow: 400000`.
 - Codex: `model_auto_compact_token_limit = 400000` (only affects models with a larger window).
 - Beads: global Codex skill (`~/.agents/skills/beads`), Codex native hooks, Claude SessionStart `bd prime` hook.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

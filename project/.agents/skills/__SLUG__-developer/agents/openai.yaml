@@ -1,0 +1,4 @@
+interface:
+  display_name: "__PROJECT__ Developer"
+  short_description: "Plan, implement, and review __PROJECT__ changes"
+  default_prompt: "Use $__SLUG__-developer to plan or implement this change in the __PROJECT__ codebase."

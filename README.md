@@ -6,7 +6,7 @@ Shared Codex and Claude Code setup: one set of instructions, agents, and skills 
 
 | Layer | Location | Content |
 | --- | --- | --- |
-| Personal (all projects) | `home/` → symlinked into `~/.codex` and `~/.claude` | Communication style, implementation and git rules, Beads task lifecycle, delegation policy, generic agents (`researcher`, `implementer`, `tester`, `reviewer`) |
+| Personal (all projects) | `home/` → symlinked into `~/.codex` and `~/.claude` | Communication style, implementation and git rules, Beads task lifecycle, delegation policy, generic agents (`researcher`, `implementer`, `doc-writer`, `tester`, `reviewer`) |
 | Project base | `project/` → copied into each repository | `AGENTS.md` (orientation, boundaries, skills table), `CLAUDE.md` (`@AGENTS.md`), `docs/AGENT_WORKFLOW.md` (context map, verification, safety), `<slug>-developer` skill |
 | Add-ons | per repository, as needed | Framework skills (e.g. `aspnet-core`), UI skill, task skills (Jira drafting, patch ports) |
 

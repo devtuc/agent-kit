@@ -26,7 +26,7 @@ Code and tests establish implemented behavior; focused durable docs describe sup
 
 ## Delegation model
 
-The generic agents (`researcher`, `implementer`, `tester`, `reviewer`) and the delegation policy are defined in the user-level agent configuration. Project-specific rules:
+The generic agents (`researcher`, `implementer`, `doc-writer`, `tester`, `reviewer`) and the delegation policy are defined in the user-level agent configuration. Project-specific rules:
 
 - Name the applicable skill when delegating.
 - A `tester` follows this workflow's verification and environment-safety rules.

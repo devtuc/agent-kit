@@ -52,12 +52,13 @@ The main agent owns task interpretation, unresolved design decisions, decomposit
 | --- | --- |
 | `researcher` | Read-only exploration, call-site discovery, or dependency tracing would consume significant main-agent context. Keep small, local inspection in the main agent. |
 | `implementer` | Requirements and design decisions are settled and a bounded implementation task can be isolated. Provide acceptance criteria and constraints. |
+| `doc-writer` | User-facing documentation (help guides, user or integrator READMEs, API reference prose) once the documented behavior exists. Name the project's writing rules. Its model is fixed for this work (Opus high in Claude Code, Sol 6.1 extra-high in Codex); do not substitute Fable or Astra. |
 | `tester` | Broad or output-heavy verification, or independent verification of review-worthy changes. Reports failures; does not repair. |
 | `reviewer` | Non-trivial or higher-risk changes need an independent review of the actual diff. Read-only. |
 
 - Subagents share the working tree: only one agent writes to overlapping files at a time.
 - After the diff is stable, `tester` and `reviewer` may run in parallel.
-- Return defects to `implementer` or fix them in the main agent, then rerun only the affected verification.
+- Return defects to the authoring agent (`implementer` or `doc-writer`) or fix them in the main agent, then rerun only the affected verification.
 - Treat changes to authentication/authorization, API contracts, persistence or migrations, historical data, secrets, deployment/runtime wiring, or cross-cutting behavior as review-worthy even when small.
 - When delegating, name the project skill that applies; subagents load project skills themselves.
 

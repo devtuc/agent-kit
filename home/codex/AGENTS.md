@@ -25,7 +25,8 @@ Shared by Codex (`~/.codex/AGENTS.md`) and Claude Code (imported by `~/.claude/C
 
 ## Git
 
-- Commit or push only when requested. Never merge or push without approval.
+- 
+- Commit only when requested, except the slice commit at the end of the task lifecycle. Push only when requested. Never merge or push without approval.
 - Never sign agent-created commits: always use `git commit --no-gpg-sign`, including when amending. Never use `-S` or `--gpg-sign`.
 - Do not modify global or repository Git signing configuration.
 - Do not add `Co-Authored-By: <agent>` trailers.
@@ -43,6 +44,7 @@ Applies to repositories with an active Beads workspace (`bd where`). Work is pip
 - Close a task only after review approval; otherwise record requested changes and return it to implementation.
 - `bd remember` is for short operational facts that apply to every agent. Architecture, conventions, and constraints belong in repository docs.
 - Agent-local checklists are fine for the current session; they are not shared state.
+- Finishing implementation: commit the slice on its branch (unsigned), then record branch, base branch, commits, ...
 
 ## Delegation
 

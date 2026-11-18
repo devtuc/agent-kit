@@ -21,7 +21,7 @@ Skills live in `.agents/skills/` (Codex) and are linked as `.claude/skills/` (Cl
 
 | Work | Skill |
 | --- | --- |
-| Feature spec, implementation plan, implementation, fix, refactor, review checklist | `__SLUG__-developer` |
+| Feature spec, implementation plan, implementation, fix, refactor, review checklist, user-facing documentation | `__SLUG__-developer` |
 
 When delegating, name the applicable skill in the task.
 

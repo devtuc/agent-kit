@@ -33,6 +33,10 @@ Plans name concrete code locations and test commands after inspecting them. A pl
 
 <!-- Conditional rules that apply only to this codebase: persistence/migrations, configuration, error handling, formatting authority, test locations. Keep to what an agent would otherwise get wrong. -->
 
+## User-facing documentation
+
+Before writing or reviewing Help guides, end-user or integrator READMEs, or API reference prose, read [the writing rules](references/guide-writing.md).
+
 ## Review
 
 When reviewing changes, select context by the changed area and use [the review checklist](references/review-checklist.md) for applicable risk areas. For review-only requests, leave source files unchanged.

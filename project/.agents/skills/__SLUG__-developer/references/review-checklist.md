@@ -10,5 +10,6 @@ Select by the diff; do not turn every item into a finding.
 | Boundaries | <!-- layer violations specific to this repository --> |
 | Configuration | <!-- defaults outside settings, missing docs/env updates --> |
 | Verification | <!-- missing regression case at the relevant layer --> |
+| User-facing docs | Documented task changed without a docs update; claims, labels, or commands that no longer match the code ([writing rules](guide-writing.md)) |
 
 Use [the context map](../../../../docs/AGENT_WORKFLOW.md#context-map) for authoritative paths and supporting docs.

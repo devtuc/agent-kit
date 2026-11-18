@@ -21,6 +21,7 @@ Inspect the worktree before editing and preserve unrelated changes. A coding req
 | Configuration/secrets | <!-- settings, env templates; never print secret values --> |
 | Scheduling/scope | <!-- roadmap, milestones, active spec --> |
 | Code review | [Review checklist](../.agents/skills/__SLUG__-developer/references/review-checklist.md) |
+| User-facing documentation | [Writing rules](../.agents/skills/__SLUG__-developer/references/guide-writing.md) |
 
 Code and tests establish implemented behavior; focused durable docs describe supported contracts. Roadmaps describe intent and delivery status, not permission to expand the user's task.
 
@@ -29,6 +30,7 @@ Code and tests establish implemented behavior; focused durable docs describe sup
 The generic agents (`researcher`, `implementer`, `doc-writer`, `tester`, `reviewer`) and the delegation policy are defined in the user-level agent configuration. Project-specific rules:
 
 - Name the applicable skill when delegating.
+- Delegate user-facing documentation (<!-- Help guides, integrator READMEs, API reference prose -->) to `doc-writer` with the `__SLUG__-developer` skill and its [writing rules](../.agents/skills/__SLUG__-developer/references/guide-writing.md).
 - A `tester` follows this workflow's verification and environment-safety rules.
 - Review-worthy areas for this project: <!-- auth, contracts, migrations, ... -->
 

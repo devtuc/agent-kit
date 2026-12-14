@@ -37,10 +37,11 @@ Applies to repositories with an active Beads workspace (`bd where`). Work is pip
 
 - Planning documents in the repository are the plan of record. Beads tracks execution state (slice in progress, review status, follow-ups); do not duplicate whole plans into Beads.
 - Starting: a request to implement a slice is the assignment. Search for an existing task (`bd search <slice id>`); claim it, or create it with the slice id in the title, link dependencies on earlier slices' tasks, and claim it. Only start a slice whose dependencies are closed or labeled `needs-review`. Do not start a slice while two or more earlier slices await review.
-- One slice per branch and worktree. Branch from the default branch when the slice is independent; branch from the prerequisite slice's branch when it depends on unmerged work, and record the base branch on the task.
+- Work in the worktree where the session started. Create, switch to, or edit files in another worktree only when the user explicitly asks. If the work needs another worktree (for example, its branch is checked out elsewhere, or switching branches would disturb uncommitted changes), say so and wait for the user's instruction.
+- One slice per branch. Create the slice branch in the current worktree: from the default branch when the slice is independent, or from the prerequisite slice's branch when it depends on unmerged work. Record the base branch on the task.
 - During implementation: record important progress, decisions, and blockers on the task.
 - Finishing implementation: record branch, base branch, commits, test results, known gaps, and review instructions on the task; add the `needs-review` label.
-- Review feedback lives on the reviewed slice's task, not only in chat. Fix it in that slice's worktree, never in a later slice's branch; then rebase dependent branches and note the rebase on their tasks.
+- Review feedback lives on the reviewed slice's task, not only in chat. Fix it on that slice's branch, never in a later slice's branch (the worktree rule above applies when that branch is checked out elsewhere); then rebase dependent branches and note the rebase on their tasks.
 - Close a task only after review approval; otherwise record requested changes and return it to implementation.
 - `bd remember` is for short operational facts that apply to every agent. Architecture, conventions, and constraints belong in repository docs.
 - Agent-local checklists are fine for the current session; they are not shared state.

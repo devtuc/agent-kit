@@ -12,8 +12,8 @@
         -Cloud also vendors the personal layer (see -Update).
 
     Update mode (-Update):
-        Vendors the personal layer for cloud sessions, which cannot read ~/.codex or ~/.claude:
-        kit/home/codex/AGENTS.md -> .agents/personal.md, and the generic agents -> .claude/agents/ and .codex/agents/.
+        Vendors the personal layer for cloud sessions, which cannot read ~/.codex, ~/.claude, or ~/.gemini/config:
+        kit/home/codex/AGENTS.md -> .agents/personal.md, and the generic agents -> .claude/agents/, .codex/agents/, and .agents/agents/.
         Overwrites only these vendored files and adds a pointer line to AGENTS.md when missing.
         Use it to add cloud support to an existing repository or to refresh it after the kit changes.
 
@@ -64,6 +64,9 @@ function Install-PersonalLayer {
     }
     Get-ChildItem (Join-Path $kitHome 'codex\agents') -Filter *.toml | ForEach-Object {
         Copy-Vendored $_.FullName ".codex\agents\$($_.Name)"
+    }
+    Get-ChildItem (Join-Path $kitHome 'antigravity\agents') -Filter *.md | ForEach-Object {
+        Copy-Vendored $_.FullName ".agents\agents\$($_.Name)"
     }
 
     $agentsPath = Join-Path $target 'AGENTS.md'

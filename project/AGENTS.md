@@ -17,7 +17,7 @@ A clear implementation request authorizes local implementation, tests, and docum
 
 ## Skills
 
-Skills live in `.agents/skills/` (Codex) and are linked as `.claude/skills/` (Claude Code).
+Skills live in `.agents/skills/` (Codex, Antigravity) and are linked as `.claude/skills/` (Claude Code).
 
 | Work | Skill |
 | --- | --- |

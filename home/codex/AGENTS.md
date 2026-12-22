@@ -1,6 +1,6 @@
 # Personal Agent Instructions
 
-Shared by Codex (`~/.codex/AGENTS.md`) and Claude Code (imported by `~/.claude/CLAUDE.md`). Source of truth: `agent-kit/home/codex/AGENTS.md`. Repository `AGENTS.md` files hold project-specific context; user instructions in a session take precedence over both.
+Shared by Codex (`~/.codex/AGENTS.md`), Claude Code (imported by `~/.claude/CLAUDE.md`), and Antigravity (`~/.gemini/config/AGENTS.md`). Source of truth: `agent-kit/home/codex/AGENTS.md`. Repository `AGENTS.md` files hold project-specific context; user instructions in a session take precedence over both.
 
 ## Communication
 
@@ -53,7 +53,7 @@ The main agent owns task interpretation, unresolved design decisions, decomposit
 | --- | --- |
 | `researcher` | Read-only exploration, call-site discovery, or dependency tracing would consume significant main-agent context. Keep small, local inspection in the main agent. |
 | `implementer` | Requirements and design decisions are settled and a bounded implementation task can be isolated. Provide acceptance criteria and constraints. |
-| `doc-writer` | User-facing documentation (help guides, user or integrator READMEs, API reference prose) once the documented behavior exists. Name the project's writing rules. Its model is fixed for this work (Opus high in Claude Code, Sol 6.1 extra-high in Codex); do not substitute Fable or Astra. |
+| `doc-writer` | User-facing documentation (help guides, user or integrator READMEs, API reference prose) once the documented behavior exists. Name the project's writing rules. Its model is fixed for this work (Opus high in Claude Code, Sol 6.1 extra-high in Codex, Pro tier in Antigravity); do not substitute Fable, Astra, or Flash. |
 | `tester` | Broad or output-heavy verification, or independent verification of review-worthy changes. Reports failures; does not repair. |
 | `reviewer` | Non-trivial or higher-risk changes need an independent review of the actual diff. Read-only. |
 

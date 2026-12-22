@@ -59,6 +59,14 @@ Adopt the agent-kit writing rules: follow "Adoption steps" under "Writing rules 
    - In the skill's review checklist, if it has one: a row for documented tasks changed without a docs update.
 6. Do not commit. Report the files changed, the drafted sections, and the open questions for review.
 
+## Slice delivery rules for existing repositories
+
+The prompts in [prompts/implement-slices.md](prompts/implement-slices.md) rely on the "Slice delivery" section of the developer skill. New projects get it from the template. For an existing repository, have an agent in that repository add it:
+
+```text
+Copy the "Slice delivery" section from <agent-kit>\project\.agents\skills\__SLUG__-developer\SKILL.md into this project's developer skill, before its project rules. If the skill already defines a commit format or review document, show me the conflict instead of overwriting it. Don't commit.
+```
+
 ## Cloud sessions
 
 Claude Code on the web and Codex cloud do not see `~/`. For personal repositories used in the cloud, vendor the personal layer into the repository:

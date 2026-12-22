@@ -2,7 +2,7 @@
 
 Copy a prompt, replace the `<...>` parts, and delete the lines that don't apply.
 
-The commit message format and the review document come from "Slice delivery" in the project's developer skill. If the skill has no such section, copy it from [the template](../project/.agents/skills/__SLUG__-developer/SKILL.md) first.
+The commit message format and the review document come from "Slice delivery" in the project's developer skill. If the skill has no such section, [add it first](../README.md#slice-delivery-rules-for-existing-repositories).
 
 In Codex, start the prompt with `$<slug>-developer` instead of `/<slug>-developer`.
 

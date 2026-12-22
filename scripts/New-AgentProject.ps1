@@ -13,8 +13,8 @@
 
     Update mode (-Update):
         Vendors the personal layer for cloud sessions, which cannot read ~/.codex, ~/.claude, or ~/.gemini/config:
-        kit/home/codex/AGENTS.md -> .agents/personal.md, and the generic agents -> .claude/agents/, .codex/agents/, and .agents/agents/.
-        Overwrites only these vendored files and adds a pointer line to AGENTS.md when missing.
+        kit/home/codex/AGENTS.md -> .agents/personal.md, kit/home/claude/CLAUDE.md -> .claude/personal.md, and the generic agents -> .claude/agents/, .codex/agents/, and .agents/agents/.
+        Overwrites only these vendored files and adds pointer lines to AGENTS.md and CLAUDE.md when missing.
         Use it to add cloud support to an existing repository or to refresh it after the kit changes.
 
     Use -Cloud/-Update only for personal repositories. Company repositories rely on the user-level layer.
@@ -39,10 +39,13 @@ $ErrorActionPreference = 'Stop'
 $kit = Join-Path $PSScriptRoot '..' | Resolve-Path
 $target = Resolve-Path $Path
 
-function Copy-Vendored([string]$Source, [string]$Relative, [string]$Header) {
+function Copy-Vendored([string]$Source, [string]$Relative, [string]$Header, [string]$Remove) {
     $destination = Join-Path $target $Relative
     New-Item -ItemType Directory -Force -Path (Split-Path $destination) | Out-Null
     $content = Get-Content $Source -Raw
+    if ($Remove) {
+        $content = $content -replace $Remove, ''
+    }
     if ($Header) {
         $content = "$($Header)`n`n$($content)"
     }
@@ -55,10 +58,42 @@ function Copy-Vendored([string]$Source, [string]$Relative, [string]$Header) {
     Write-Host "$(if ($null -eq $existing) { 'create ' } else { 'update ' }) $($Relative)"
 }
 
+function Add-Pointer([string]$Relative, [string]$Reference, [string]$Pointer) {
+    $path = Join-Path $target $Relative
+    if (-not (Test-Path $path)) {
+        Write-Warning "$($Relative) not found; add a pointer to $($Reference) manually."
+        return
+    }
+    $text = Get-Content $path -Raw
+    if ($text -match [regex]::Escape($Reference)) {
+        Write-Host "ok      $($Relative) pointer"
+        return
+    }
+    $newline = if ($text -match "`r`n") { "`r`n" } else { "`n" }
+    # Line patterns stop before CR so CRLF files match; .NET (?m)$ only matches before LF.
+    $anchor = [regex]::new('(?m)^Personal workflow rules[^\r\n]*')
+    $heading = [regex]::new('(?m)^# [^\r\n]*')
+    $text = if ($anchor.IsMatch($text)) {
+        $anchor.Replace($text, { param($m) "$($m.Value) $($Pointer)" }, 1)
+    }
+    elseif ($heading.IsMatch($text)) {
+        $heading.Replace($text, { param($m) "$($m.Value)$($newline)$($newline)$($Pointer)" }, 1)
+    }
+    else {
+        "$($Pointer)$($newline)$($newline)$($text)"
+    }
+    Set-Content -Path $path -Value $text -NoNewline -Encoding utf8NoBOM
+    Write-Host "update  $($Relative) pointer"
+}
+
 function Install-PersonalLayer {
     $kitHome = Join-Path $kit 'home'
     Copy-Vendored (Join-Path $kitHome 'codex\AGENTS.md') '.agents\personal.md' `
         '<!-- Vendored from agent-kit/home/codex/AGENTS.md for cloud sessions. Do not edit here; run New-AgentProject.ps1 -Update. -->'
+    # The import targets ~/.codex, which cloud sessions cannot read; .agents/personal.md carries that content.
+    Copy-Vendored (Join-Path $kitHome 'claude\CLAUDE.md') '.claude\personal.md' `
+        '<!-- Vendored from agent-kit/home/claude/CLAUDE.md for cloud sessions. Do not edit here; run New-AgentProject.ps1 -Update. -->' `
+        '(?m)^@~/\.codex/AGENTS\.md\s*'
     Get-ChildItem (Join-Path $kitHome 'claude\agents') -Filter *.md | ForEach-Object {
         Copy-Vendored $_.FullName ".claude\agents\$($_.Name)"
     }
@@ -69,32 +104,10 @@ function Install-PersonalLayer {
         Copy-Vendored $_.FullName ".agents\agents\$($_.Name)"
     }
 
-    $agentsPath = Join-Path $target 'AGENTS.md'
-    if (-not (Test-Path $agentsPath)) {
-        Write-Warning 'AGENTS.md not found; add a pointer to .agents/personal.md manually.'
-        return
-    }
-    $agents = Get-Content $agentsPath -Raw
-    if ($agents -match [regex]::Escape('.agents/personal.md')) {
-        Write-Host 'ok      AGENTS.md pointer'
-        return
-    }
-    $pointer = 'If personal workflow rules are not in your context (cloud sessions), read `.agents/personal.md`.'
-    $newline = if ($agents -match "`r`n") { "`r`n" } else { "`n" }
-    # Line patterns stop before CR so CRLF files match; .NET (?m)$ only matches before LF.
-    $anchor = [regex]::new('(?m)^Personal workflow rules[^\r\n]*')
-    $heading = [regex]::new('(?m)^# [^\r\n]*')
-    $agents = if ($anchor.IsMatch($agents)) {
-        $anchor.Replace($agents, { param($m) "$($m.Value) $($pointer)" }, 1)
-    }
-    elseif ($heading.IsMatch($agents)) {
-        $heading.Replace($agents, { param($m) "$($m.Value)$($newline)$($newline)$($pointer)" }, 1)
-    }
-    else {
-        "$($pointer)$($newline)$($newline)$($agents)"
-    }
-    Set-Content -Path $agentsPath -Value $agents -NoNewline -Encoding utf8NoBOM
-    Write-Host 'update  AGENTS.md pointer'
+    Add-Pointer 'AGENTS.md' '.agents/personal.md' `
+        'If personal workflow rules are not in your context (cloud sessions), read `.agents/personal.md`.'
+    Add-Pointer 'CLAUDE.md' '.claude/personal.md' `
+        'If the "Claude Code specifics" rules are not in your context (cloud sessions), read `.claude/personal.md`.'
 }
 
 if ($PSCmdlet.ParameterSetName -eq 'Update') {

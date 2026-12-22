@@ -70,7 +70,7 @@ Claude Code on the web and Codex cloud do not see `~/`. For personal repositorie
 ./scripts/New-AgentProject.ps1 -Path V:\Projects\foo -Update
 ```
 
-This writes `.agents/personal.md` (copy of `home/codex/AGENTS.md`), `.claude/agents/*.md`, `.codex/agents/*.toml`, and `.agents/agents/*.md`, and adds a pointer line to `AGENTS.md`. Local sessions already have the rules and ignore the pointer; the vendored agents override the global ones with identical content. Re-run `-Update` after changing `home/`; vendored copies do not update themselves.
+This writes `.agents/personal.md` (copy of `home/codex/AGENTS.md`), `.claude/personal.md` (copy of `home/claude/CLAUDE.md` without its import), `.claude/agents/*.md`, `.codex/agents/*.toml`, and `.agents/agents/*.md`, and adds pointer lines to `AGENTS.md` and `CLAUDE.md`. Local sessions already have the rules and ignore the pointers; the vendored agents override the global ones with identical content. Re-run `-Update` after changing `home/`; vendored copies do not update themselves.
 
 Do not vendor into company repositories. Cloud sessions run without Beads; the task lifecycle applies only when `bd where` finds a workspace.
 

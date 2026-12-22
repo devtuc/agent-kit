@@ -81,6 +81,12 @@ Do not vendor into company repositories. Cloud sessions run without Beads; the t
 - Keep skills tool-agnostic: no tool names (`apply_patch`, TodoWrite, Task), no harness-specific syntax. Codex and Antigravity ignore Claude-only frontmatter (`context`, `model`, `hooks`), and Claude and Antigravity ignore `agents/openai.yaml`; split a skill per tool only when it depends on such features.
 - Agents do not preload skills. They load the skill named in the delegation or the one whose description matches.
 
+## Prompt templates
+
+Copy-and-paste prompts live in `prompts/`; they are not installed anywhere.
+
+- [Implement slices from a plan](prompts/implement-slices.md)
+
 ## Defaults set by Install-AgentHome
 
 - Claude Code: `autoMemoryEnabled: false` (Beads `bd remember` replaces it), `autoCompactWindow: 400000`.

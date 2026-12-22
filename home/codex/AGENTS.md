@@ -25,7 +25,6 @@ Shared by Codex (`~/.codex/AGENTS.md`) and Claude Code (imported by `~/.claude/C
 
 ## Git
 
-- 
 - Commit only when requested, except the slice commit at the end of the task lifecycle. Push only when requested. Never merge or push without approval.
 - Never sign agent-created commits: always use `git commit --no-gpg-sign`, including when amending. Never use `-S` or `--gpg-sign`.
 - Do not modify global or repository Git signing configuration.
@@ -40,12 +39,11 @@ Applies to repositories with an active Beads workspace (`bd where`). Work is pip
 - Work in the worktree where the session started. Create, switch to, or edit files in another worktree only when the user explicitly asks. If the work needs another worktree (for example, its branch is checked out elsewhere, or switching branches would disturb uncommitted changes), say so and wait for the user's instruction.
 - One slice per branch. Create the slice branch in the current worktree: from the default branch when the slice is independent, or from the prerequisite slice's branch when it depends on unmerged work. Record the base branch on the task.
 - During implementation: record important progress, decisions, and blockers on the task.
-- Finishing implementation: record branch, base branch, commits, test results, known gaps, and review instructions on the task; add the `needs-review` label.
+- Finishing implementation: commit the slice on its branch (unsigned), then record branch, base branch, commits, test results, known gaps, and review instructions on the task; add the `needs-review` label.
 - Review feedback lives on the reviewed slice's task, not only in chat. Fix it on that slice's branch, never in a later slice's branch (the worktree rule above applies when that branch is checked out elsewhere); then rebase dependent branches and note the rebase on their tasks.
 - Close a task only after review approval; otherwise record requested changes and return it to implementation.
 - `bd remember` is for short operational facts that apply to every agent. Architecture, conventions, and constraints belong in repository docs.
 - Agent-local checklists are fine for the current session; they are not shared state.
-- Finishing implementation: commit the slice on its branch (unsigned), then record branch, base branch, commits, ...
 
 ## Delegation
 

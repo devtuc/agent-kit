@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Implements well-defined coding tasks after requirements and design decisions are established. Use for bounded implementation work that does not own cross-cutting design decisions.
-model: sonnet
+model: opus
 effort: medium
 ---
 

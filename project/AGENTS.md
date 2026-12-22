@@ -6,13 +6,13 @@ Personal workflow rules (Beads task lifecycle, delegation, git) are global; this
 
 ## Start
 
-Read `docs/AGENT_WORKFLOW.md` once per task for scope decisions, context routing, environment safety, and verification. Then inspect the relevant implementation, callers, and tests.
+Read `docs/AGENT_WORKFLOW.md` once per task for scope decisions, context routing, environment safety, and verification.
 
 A clear implementation request authorizes local implementation, tests, and documentation; it does not authorize deployment, production data changes, or outbound actions against external systems.
 
 ## Boundaries
 
-<!-- 3-6 bullets: which directory owns what, and the compatibility contracts that must not break. -->
+<!-- 3-6 bullets: compatibility contracts that must not break and ownership rules the code does not show, each with its reason. Omit the stack and folder structure; agents read those from the code. -->
 - 
 
 ## Skills
@@ -27,4 +27,4 @@ When delegating, name the applicable skill in the task.
 
 ## Verify
 
-<!-- Interpreter/SDK, focused test command, required services. Details go in docs/AGENT_WORKFLOW.md. -->
+<!-- Exact commands for the focused tests and for the full suite, plus interpreter/SDK and required services. Details go in docs/AGENT_WORKFLOW.md. -->

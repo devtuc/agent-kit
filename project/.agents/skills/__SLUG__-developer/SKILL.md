@@ -29,6 +29,13 @@ Plans name concrete code locations and test commands after inspecting them. A pl
 4. Update affected durable docs, inspect the diff, and run focused verification.
 5. Report behavior, verification results, and material gaps.
 
+## Slice delivery
+
+When implementing a slice from a plan, finish each slice with:
+
+- **Review document:** write `docs/reviews/<plan file name>-sXX.md` for the person reviewing the slice, and commit it with the slice. Cover the behavior that changed, what to test by hand with the expected result, where the risk is, and what is weak or unverified. If the slice has a tracking task, link the document there instead of repeating it.
+- **Commit message:** use `Implemented SXX - <slice title in the plan>` as the subject, copying the title unchanged. Add at most three short body lines, only for information the reviewer needs.
+
 ## Project rules
 
 <!-- Conditional rules that apply only to this codebase: persistence/migrations, configuration, error handling, formatting authority, test locations. Keep to what an agent would otherwise get wrong. -->
